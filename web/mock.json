@@ -1,0 +1,52 @@
+{
+  "screen": "Sample data",
+  "receipt": {
+    "title": "DP charges on one sell order",
+    "lines": [
+      { "label": "Groww", "amount": 16.5 },
+      { "label": "Depository", "amount": 3.5 },
+      { "label": "GST 18%", "amount": 3.6 }
+    ],
+    "total": 23.6,
+    "footnote": "Delivery sell of ₹100 or more. Depository charge is ₹3.25 for women. Source: groww.in/pricing"
+  },
+  "themes": [
+    { "rank": 1, "label": "Depository charge", "mentions": 412, "oneStar": 238, "twoStar": 97 },
+    { "rank": 2, "label": "GST on delivery sell", "mentions": 365, "oneStar": 121, "twoStar": 44 },
+    { "rank": 3, "label": "Payout delay", "mentions": 287, "oneStar": 88, "twoStar": 31 },
+    { "rank": 4, "label": "Refund not credited", "mentions": 154, "oneStar": 33, "twoStar": 5 }
+  ],
+  "quotes": [
+    {
+      "id": 1,
+      "theme": "Depository charge",
+      "stars": 1,
+      "author": "A. Nair",
+      "text": "Sold the flat. The depositor fee came out of the payout I had already budgeted. I never saw it coming."
+    },
+    {
+      "id": 2,
+      "theme": "GST on delivery sell",
+      "stars": 2,
+      "author": "Meera K.",
+      "text": "GST hit a delivery sell I believed was exempt. The receipt looked clean. The wallet didn't."
+    },
+    {
+      "id": 3,
+      "theme": "Payout delay",
+      "stars": 1,
+      "author": "S. Rao",
+      "text": "Refund for a cancelled order ran four days past the promised timeline. Support started reading from a script."
+    }
+  ],
+  "pulse": {
+    "kicker": "Pulse",
+    "label": "This week",
+    "reviews": 128,
+    "summary": "Delivery sell charges are the sharpest edge in the sell funnel this week.",
+    "wordCount": 13
+  },
+  "fees": {
+    "kicker": "Fee explainer"
+  }
+}
