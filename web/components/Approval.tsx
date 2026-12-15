@@ -87,7 +87,6 @@ export default function Approval({ payload }: { payload: ApprovePayload }) {
           <span className={`stamp${status === "rejected" ? " stamp-rejected" : ""}`}>
             {status === "approved" ? "Approved" : "Rejected"}
           </span>
-          <h3 className="state-title">{status === "approved" ? "Approved" : "Rejected"}</h3>
           <p className="state-copy">
             {status === "approved"
               ? "The row was added to the log and the Gmail draft was created. Nothing was sent."

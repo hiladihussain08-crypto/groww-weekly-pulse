@@ -156,8 +156,11 @@ button {
   flex-wrap: wrap;
 }
 
-.upload-actions .btn {
+.upload-actions .btn,
+.upload-actions .btn-secondary {
   margin-top: 0;
+  min-width: 240px;
+  width: 240px;
 }
 
 .btn-secondary {
@@ -323,6 +326,12 @@ button {
   padding: 92px 0 12px;
   border-top: 1px solid var(--line);
   margin-top: 68px;
+}
+
+.review-head + .section {
+  margin-top: 0;
+  padding-top: 52px;
+  border-top: 0;
 }
 
 .section-head {
@@ -517,15 +526,19 @@ button {
   margin-right: 8px;
 }
 
+.fee-card .card-kicker {
+  margin-bottom: 16px;
+}
+
 .fee-card .receipt {
   border: 0;
   background: var(--receipt-bg);
-  padding: 0;
+  padding: 28px;
 }
 
 .fee-card .receipt-title {
   font-size: 18px;
-  margin-bottom: 16px;
+  margin-bottom: 20px;
 }
 
 .fee-explainer {
@@ -610,6 +623,18 @@ button {
 
 .approval-state .btn {
   margin-top: 32px;
+}
+
+.approval-state .state-copy {
+  margin: 22px 0 0;
+}
+
+.approval-state .stamp {
+  margin-bottom: 22px;
+}
+
+.approval-state .stamp + .state-copy {
+  margin-top: 0;
 }
 
 .stamp {
