@@ -38,9 +38,7 @@ export default function Home() {
   const [fileName, setFileName] = useState("reviews.csv");
   const fileRef = useRef<HTMLInputElement | null>(null);
 
-  const handleFile = async (file: File | undefined) => {
-    if (!file) return;
-
+  const runAnalysis = async (file: File) => {
     setFileName(file.name);
 
     if (!/\.csv$/i.test(file.name) || file.size === 0) {
@@ -87,6 +85,27 @@ export default function Home() {
     }
   };
 
+  const handleFile = async (file: File | undefined) => {
+    if (!file) return;
+    await runAnalysis(file);
+  };
+
+  const handleSample = async () => {
+    try {
+      const response = await fetch("/reviews_sample.csv", { cache: "no-store" });
+      if (!response.ok) {
+        throw new Error("Could not load the sample reviews file.");
+      }
+      const blob = await response.blob();
+      const file = new File([blob], "reviews_sample.csv", { type: "text/csv" });
+      await runAnalysis(file);
+    } catch (error) {
+      setErrorStatus(null);
+      setErrorMessage(error instanceof Error ? error.message : DEFAULT_ERROR);
+      setPhase("error");
+    }
+  };
+
   const wordCount = analysis
     ? analysis.pulse.trim().split(/\s+/).filter(Boolean).length
     : 0;
@@ -104,9 +123,15 @@ export default function Home() {
                 <br />
                 Here&apos;s what they&apos;re saying.
               </h1>
-              <button type="button" className="btn" onClick={() => fileRef.current?.click()}>
-                Upload reviews CSV
-              </button>
+              <div className="upload-actions">
+                <button type="button" className="btn" onClick={() => fileRef.current?.click()}>
+                  Upload reviews CSV
+                </button>
+                <button type="button" className="btn-secondary" onClick={() => void handleSample()}>
+                  Try with sample reviews
+                </button>
+              </div>
+              <p className="upload-note">72 real Play Store reviews, no CSV needed.</p>
               <input
                 ref={fileRef}
                 type="file"
