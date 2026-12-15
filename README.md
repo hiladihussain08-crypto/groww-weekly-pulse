@@ -25,6 +25,26 @@ npm install
 npm run dev
 ```
 
+## Connecting the web app to n8n
+
+The browser never sees the n8n URL or key. The web app calls two server routes
+(`app/api/analyse` and `app/api/approve`), which forward to n8n and attach an
+`x-api-key` header from `N8N_API_KEY`.
+
+```bash
+cd web
+cp .env.example .env.local
+# then fill in N8N_ANALYSE_URL, N8N_APPROVE_URL and N8N_API_KEY
+```
+
+- `N8N_ANALYSE_URL` receives the uploaded CSV as a multipart field `Reviews_CSV` and
+  should return `{ "text": "...", "stats": { ... } }`. The app splits `text` at the
+  `SECTION 2` line into the weekly pulse and the fee explainer.
+- `N8N_APPROVE_URL` receives JSON `{ top_themes, pulse, fee_issue, explainer }` when a
+  reviewer clicks Approve.
+
+`.env.local` is gitignored; only `.env.example` is committed.
+
 ## How to import the workflows
 
 Import `workflows/mcp-server.json` and `workflows/main-workflow.json` into an n8n instance
@@ -45,6 +65,7 @@ under ₹100), plus 18% GST, per sell order.
 
 ## Notes
 
-- The web UI uses sample data (`mock.json`, labelled **Sample data**).
+- The web UI shows the live analysis returned by n8n — no sample data.
 - The working workflow runs in n8n.
-- Users must add their own MCP URL, token, Google Sheet and Gmail credentials.
+- Users must add their own MCP URL, token, Google Sheet and Gmail credentials, plus the
+  web app's `N8N_ANALYSE_URL`, `N8N_APPROVE_URL` and `N8N_API_KEY` in `web/.env.local`.

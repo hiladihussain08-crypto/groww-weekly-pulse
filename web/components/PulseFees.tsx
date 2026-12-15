@@ -1,9 +1,17 @@
-import mock from "../mock.json";
 import Receipt from "./Receipt";
+import { RECEIPT } from "../lib/receipt";
 
-export default function PulseFees() {
-  const pulse = mock.pulse;
-
+export default function PulseFees({
+  reviews,
+  pulse,
+  wordCount,
+  explainer,
+}: {
+  reviews: number | null;
+  pulse: string;
+  wordCount: number;
+  explainer: string;
+}) {
   return (
     <section className="section" id="pulse">
       <header className="section-head">
@@ -12,18 +20,17 @@ export default function PulseFees() {
       </header>
       <div className="duo">
         <div className="card pulse-card">
-          <p className="card-kicker mono">
-            {pulse.kicker} · {pulse.label}
-          </p>
-          <p className="pulse-value mono">{pulse.reviews}</p>
-          <p className="pulse-summary">{pulse.summary}</p>
+          <p className="card-kicker mono">Pulse — This week</p>
+          <p className="pulse-value mono">{reviews ?? "—"}</p>
+          <div className="pulse-summary pulse-prose">{pulse}</div>
           <p className="pulse-words">
-            <span className="mono">{pulse.wordCount}</span> words
+            <span className="mono">{wordCount}</span> words
           </p>
         </div>
         <div className="card fee-card">
-          <p className="card-kicker mono">{mock.fees.kicker}</p>
-          <Receipt data={mock.receipt} />
+          <p className="card-kicker mono">Fee explainer</p>
+          <Receipt data={RECEIPT} />
+          {explainer ? <div className="fee-explainer">{explainer}</div> : null}
         </div>
       </div>
     </section>

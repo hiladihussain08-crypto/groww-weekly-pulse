@@ -268,17 +268,6 @@ button {
   color: var(--muted);
 }
 
-.sample-badge {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-soft);
-  border: 1px solid var(--line-strong);
-  border-radius: 0;
-  padding: 7px 12px;
-}
-
 .section {
   padding: 92px 0 12px;
   border-top: 1px solid var(--line);
@@ -402,22 +391,11 @@ button {
   margin-bottom: 14px;
 }
 
-.stars {
-  display: inline-block;
-  font-size: 13px;
-  letter-spacing: 3px;
-  color: var(--accent);
-}
-
-.star-off {
-  color: rgba(255, 255, 255, 0.25);
-}
-
-.quote-author {
+.quote-rating {
   display: block;
-  margin-top: 12px;
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--accent-2);
 }
 
 .quote-text {
@@ -467,6 +445,13 @@ button {
   max-width: 44ch;
 }
 
+.pulse-prose {
+  max-width: none;
+  white-space: pre-line;
+  font-size: 15px;
+  line-height: 1.65;
+}
+
 .pulse-words {
   margin-top: 30px;
   padding-top: 18px;
@@ -490,6 +475,16 @@ button {
 .fee-card .receipt-title {
   font-size: 18px;
   margin-bottom: 16px;
+}
+
+.fee-explainer {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink-soft);
+  white-space: pre-line;
 }
 
 /* ---------- approval ---------- */
@@ -560,6 +555,10 @@ button {
 
 .approval-state .kicker {
   margin-bottom: 26px;
+}
+
+.approval-state .btn {
+  margin-top: 32px;
 }
 
 .stamp {
